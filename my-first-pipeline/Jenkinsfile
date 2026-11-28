@@ -1,0 +1,18 @@
+
+pipeline {
+    agent {
+        docker {
+            image 'node:26.13.1-alpine3.24'
+        }
+    }
+
+    stages {
+        stage('Test') {
+            steps {
+                echo 'Checking Node.js version'
+                sh 'node --version'
+                sh 'npm --version'
+            }
+        }
+    }
+}
