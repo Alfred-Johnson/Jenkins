@@ -1,1 +1,1 @@
-Set up a multi-stage Jenkins pipeline where each stage runs on a separate agent. This approach is particularly useful for multi-language applications or projects with conflicting dependencies, as each stage can use an independent environment tailored to its requirements.
+### Set up a multi-stage Jenkins pipeline where each stage runs on a separate agent. This approach is particularly useful for multi-language applications or projects with conflicting dependencies, as each stage can use an independent environment tailored to its requirements.
