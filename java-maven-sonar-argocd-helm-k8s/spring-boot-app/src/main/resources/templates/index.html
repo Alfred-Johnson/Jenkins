@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CI/CD Pipeline</title>
+
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="/">CI/CD Pipeline</a>
+        </div>
+    </nav>
+
+    <main class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+
+                <span class="status-badge">Application Running</span>
+
+                <h1 th:text="${title}">My CI/CD Pipeline Project</h1>
+
+                <p th:text="${msg}">
+                    A hands-on project exploring how to build, test, and deploy a Spring Boot application using DevOps tools.
+                </p>
+
+                <div class="pipeline-tags">
+                    <span>Java</span>
+                    <span>Spring Boot</span>
+                    <span>Maven</span>
+                    <span>Jenkins</span>
+                    <span>Docker</span>
+                    <span>Kubernetes</span>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Built as part of my DevOps learning journey.</p>
+    </footer>
+
+</body>
+</html>

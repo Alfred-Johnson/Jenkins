@@ -1,0 +1,9 @@
+# Maven build output
+target/
+
+# Local backup files
+*.backup
+
+# IDE files
+.vscode/
+.idea/
