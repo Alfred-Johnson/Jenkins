@@ -1,72 +1,94 @@
-# Spring Boot based Java web application
- 
-This is a simple Sprint Boot based Java application that can be built using Maven. Sprint Boot dependencies are handled using the pom.xml 
-at the root directory of the repository.
+# Spring Boot Application – CI/CD Pipeline
 
-This is a MVC architecture based application where controller returns a page with title and message attributes to the view.
+This project is part of my hands-on DevOps learning journey. I'm using a Java Spring Boot application to understand how applications are built, tested, containerized, and deployed using different DevOps tools.
 
-## Execute the application locally and access it using your browser
+## Project Overview
 
-Checkout the repo and move to the directory
+This is a simple Spring Boot web application built using Maven. It uses the MVC architecture and Thymeleaf to display a dynamic homepage.
 
+The application has a simple interface with information about the project and the technologies involved.
+
+## Technologies Used
+
+- Java 25
+- Spring Boot 4.2.0
+- Apache Maven 3.10.2
+- Thymeleaf
+- HTML and CSS
+
+## Project Structure
+
+```text
+spring-boot-app/
+├── src/
+│   └── main/
+│       ├── java/
+│       │   └── com/alfred/
+│       │       └── StartApplication.java
+│       └── resources/
+│           ├── static/
+│           │   ├── css/
+│           │   └── js/
+│           └── templates/
+│               └── index.html
+├── Dockerfile
+├── JenkinsFile
+├── pom.xml
+└── README.md
 ```
-git clone https://github.com/iam-veeramalla/Jenkins-Zero-To-Hero/java-maven-sonar-argocd-helm-k8s/sprint-boot-app
-cd java-maven-sonar-argocd-helm-k8s/sprint-boot-app
+
+## Run the Application Locally
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Alfred-Johnson/Jenkins.git
 ```
 
-Execute the Maven targets to generate the artifacts
+### 2. Navigate to the application directory
 
+```bash
+cd Jenkins/java-maven-sonar-argocd-helm-k8s/spring-boot-app
 ```
+
+### 3. Build the application
+
+```bash
 mvn clean package
 ```
 
-The above maven target stroes the artifacts to the `target` directory. You can either execute the artifact on your local machine
-(or) run it as a Docker container.
+This compiles the source code, runs the tests, and generates the executable JAR file inside the `target` directory.
 
-** Note: To avoid issues with local setup, Java versions and other dependencies, I would recommend the docker way. **
+### 4. Run the application
 
-
-### Execute locally (Java 11 needed) and access the application on http://localhost:8080
-
-```
+```bash
 java -jar target/spring-boot-web.jar
 ```
 
-### The Docker way
+### 5. Access the application
 
-Build the Docker Image
+Open the following URL in your browser:
 
-```
-docker build -t ultimate-cicd-pipeline:v1 .
-```
-
-```
-docker run -d -p 8010:8080 -t ultimate-cicd-pipeline:v1
+```text
+http://localhost:8080
 ```
 
-Hurray !! Access the application on `http://<ip-address>:8010`
+## Project Progress
 
+This project will gradually cover:
 
-## Next Steps
+- Building Java applications using Maven
+- Continuous Integration using Jenkins
+- Code quality analysis using SonarQube
+- Containerization using Docker
+- Application deployment using Kubernetes
+- Package management using Helm
+- Continuous Delivery using Argo CD
 
-### Configure a Sonar Server locally
+## Author
 
-```
-System Requirements
-Java 17+ (Oracle JDK, OpenJDK, or AdoptOpenJDK)
-Hardware Recommendations:
-   Minimum 2 GB RAM
-   2 CPU cores
-sudo apt update && sudo apt install unzip -y
-adduser sonarqube
-wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-10.4.1.88267.zip
-unzip *
-chown -R sonarqube:sonarqube /opt/sonarqube
-chmod -R 775 /opt/sonarqube
-cd /opt/sonarqube/bin/linux-x86-64
-./sonar.sh start
-```
+**Alfred Johnson**
 
-Hurray !! Now you can access the `SonarQube Server` on `http://<ip-address>:9000` 
+GitHub: [Alfred-Johnson](https://github.com/Alfred-Johnson)
 
-
+This repository documents my practical implementation, experiments, and learning as I work through the DevOps toolchain.
