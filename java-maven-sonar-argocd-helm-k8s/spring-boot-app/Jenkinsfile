@@ -3,7 +3,7 @@ pipeline {
     agent {
         docker {
             image 'maven:3.9-eclipse-temurin-25'
-            args '-v /usr/bin/docker:/usr/local/bin/docker:ro -v /var/run/docker.sock:/var/run/docker.sock'
+            args '--group-add 110 -v /usr/bin/docker:/usr/local/bin/docker:ro -v /var/run/docker.sock:/var/run/docker.sock'
         }
     }
 
