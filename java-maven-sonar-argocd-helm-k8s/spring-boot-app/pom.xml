@@ -12,7 +12,7 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.abhishek</groupId>
+    <groupId>com.alfred</groupId>
     <artifactId>spring-boot-demo</artifactId>
     <version>1.0</version>
 

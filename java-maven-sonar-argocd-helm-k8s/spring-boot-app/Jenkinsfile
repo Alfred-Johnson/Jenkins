@@ -1,0 +1,89 @@
+
+pipeline {
+    agent {
+        docker {
+            image 'maven:3.9-eclipse-temurin-25'
+            args '-v /usr/bin/docker:/usr/local/bin/docker:ro -v /var/run/docker.sock:/var/run/docker.sock'
+        }
+    }
+
+    environment {
+        APP_DIR = 'java-maven-sonar-argocd-helm-k8s/spring-boot-app'
+        MANIFEST = 'java-maven-sonar-argocd-helm-k8s/spring-boot-app-manifests/deployment.yml'
+        DOCKER_IMAGE = "alfred1823/spring-boot-demo:${BUILD_NUMBER}"
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+                echo 'Source code checked out successfully'
+            }
+        }
+
+        stage('Build and Test') {
+            steps {
+                dir("${APP_DIR}") {
+                    sh 'mvn -B clean verify'
+                }
+            }
+        }
+
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('sonarqube-server') {
+                    dir("${APP_DIR}") {
+                        sh 'mvn -B sonar:sonar -Dsonar.projectKey=spring-boot-demo'
+                    }
+                }
+            }
+        }
+
+        stage('Build and Push Docker Image') {
+            steps {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'docker-credentials',
+                        usernameVariable: 'DOCKERHUB_USERNAME',
+                        passwordVariable: 'DOCKERHUB_PASSWORD'
+                    )
+                ]) {
+                    sh '''
+                        set +x
+                        echo "$DOCKERHUB_PASSWORD" | docker login \
+                            --username "$DOCKERHUB_USERNAME" \
+                            --password-stdin
+
+                        docker build -t "$DOCKER_IMAGE" "$APP_DIR"
+                        docker push "$DOCKER_IMAGE"
+                        docker logout
+                    '''
+                }
+            }
+        }
+
+        stage('Update Deployment File') {
+            steps {
+                withCredentials([
+                    string(credentialsId: 'github', variable: 'GITHUB_TOKEN')
+                ]) {
+                    sh '''
+                        set +x
+
+                        git config user.name "Jenkins CI"
+                        git config user.email "jenkins@localhost"
+
+                        sed -i -E "s|(^[[:space:]]*image:).*|\\1 ${DOCKER_IMAGE}|" "$MANIFEST"
+
+                        git add "$MANIFEST"
+                        git commit -m "Update deployment image to ${DOCKER_IMAGE}"
+
+                        AUTH_HEADER=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 | tr -d '\\n')
+
+                        git -c http.extraheader="AUTHORIZATION: basic ${AUTH_HEADER}" push origin HEAD:main
+                    '''
+                }
+            }
+        }
+    }
+}
