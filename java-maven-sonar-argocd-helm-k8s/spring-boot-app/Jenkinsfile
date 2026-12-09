@@ -24,7 +24,7 @@ pipeline {
         stage('Build and Test') {
             steps {
                 dir("${APP_DIR}") {
-                    sh 'mvn -B clean verify'
+                    sh 'mvn -B -Dmaven.repo.local="${WORKSPACE}/.m2/repository" clean verify'
                 }
             }
         }
@@ -33,7 +33,7 @@ pipeline {
             steps {
                 withSonarQubeEnv('sonarqube-server') {
                     dir("${APP_DIR}") {
-                        sh 'mvn -B sonar:sonar -Dsonar.projectKey=spring-boot-demo'
+                        sh 'mvn -B -Dmaven.repo.local="${WORKSPACE}/.m2/repository" sonar:sonar -Dsonar.projectKey=spring-boot-demo'
                     }
                 }
             }
